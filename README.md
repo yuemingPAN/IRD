@@ -51,8 +51,8 @@ We identify **incomplete semantic propagation during progressive unmasking** as 
     </td>
   </tr>
   <tr>
-    <td align="center"><em>Full versus partial semantic predictions across denoising steps.</em></td>
-    <td align="center"><em>Cosine similarity to the final generated semantic features.</em></td>
+    <td align="center"><sub><em>Full versus partial semantic predictions across denoising steps.</em></sub></td>
+    <td align="center"><sub><em>Cosine similarity to the final generated semantic features.</em></sub></td>
   </tr>
 </table>
 
@@ -80,19 +80,27 @@ This incomplete propagation motivates **IRD to preserve and reuse uncommitted pr
 
 With the Small model trained for **800 epochs**, vanilla joint modeling offers a modest improvement over image-only modeling. Preserving predictions through self-conditioning yields a much larger gain: IRD reduces FID from **7.49 to 2.18**, a **70.9% reduction** relative to vanilla joint modeling.
 
-| Method | Semantic Guidance | FID ↓ | IS ↑ |
-| --- | --- | ---: | ---: |
-| Image-only | None | 8.17 | 140.1 |
-| Vanilla Joint | Partial | 7.49 | 149.3 |
-| IRD | Intact | **2.18** | **239.2** |
-
-### Training Convergence
-
-<p align="center">
-  <a href="figs/training_convergence.pdf">
-    <img src="images/ird/convergence.png" alt="Training convergence of Small models on ImageNet 256×256. IRD reaches the 800-epoch image-only and vanilla joint baselines in approximately 106 and 110 epochs." width="65%">
-  </a>
-</p>
+<table>
+  <tr>
+    <td align="center" valign="middle" width="50%">
+      <table>
+        <thead>
+          <tr><th align="left">Method</th><th align="left">Semantic Guidance</th><th align="right">FID ↓</th><th align="right">IS ↑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Image-only</td><td>None</td><td align="right">8.17</td><td align="right">140.1</td></tr>
+          <tr><td>Vanilla Joint</td><td>Partial</td><td align="right">7.49</td><td align="right">149.3</td></tr>
+          <tr><td>IRD</td><td>Intact</td><td align="right"><strong>2.18</strong></td><td align="right"><strong>239.2</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+    <td align="center" valign="middle" width="50%">
+      <a href="figs/training_convergence.pdf">
+        <img src="images/ird/convergence.png" alt="Training convergence of Small models on ImageNet 256×256. IRD reaches the 800-epoch image-only and vanilla joint baselines in approximately 106 and 110 epochs." width="100%">
+      </a>
+    </td>
+  </tr>
+</table>
 
 IRD-S reaches FID **8.16 at 106 epochs**, matching the image-only baseline’s FID of 8.17 at 800 epochs. At **110 epochs**, it reaches FID **7.39**, surpassing vanilla joint modeling’s FID of 7.49 at 800 epochs. These correspond to approximately **7.55×** and **7.27× fewer training epochs** to reach comparable quality.
 
@@ -100,7 +108,7 @@ IRD-S reaches FID **8.16 at 106 epochs**, matching the image-only baseline’s F
 
 ### Class-Conditional ImageNet 256×256
 
-All IRD variants below are trained for **800 epochs**. FID, Inception Score (IS), Precision, and Recall are evaluated on **50,000 generated images** following the ADM evaluation protocol. Lower FID is better; higher IS, Precision, and Recall are better.
+On ImageNet 256×256, IRD-XL achieves a state-of-the-art FID of 1.17 among discrete diffusion models.
 
 **Without guidance**
 
