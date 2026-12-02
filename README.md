@@ -70,10 +70,8 @@ This incomplete propagation motivates **IRD to preserve and reuse uncommitted pr
 
 ## 🛠️ To-Do List
 
-- [ ] Release inference code.
-- [ ] Release pretrained model weights.
+- [ ] Release inference code and pretrained model weights.
 - [ ] Release training code.
-- [ ] Release evaluation scripts and configurations.
 
 ## 🧾 Results
 ### Effect of Intact Semantic Guidance
