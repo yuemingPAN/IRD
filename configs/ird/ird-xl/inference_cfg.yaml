@@ -1,0 +1,23 @@
+# Relative paths are resolved from the IRD repository root.
+# CFG preset from the archived cubid_large 50K evaluation (4 logical shards).
+model:
+  name: ird-xl
+  weights_dir: weights
+
+vae:
+  ckpt_path: weights/ldm-imagenet256-f16d32-50ep.ckpt
+
+data:
+  fid_stats: eval-assets/adm_in256_stats.npz
+  prc_reference: eval-assets/VIRTUAL_imagenet256_labeled.npz
+
+sample:
+  num_sampling_steps: 325
+  per_proc_batch_size: 128  # Images per GPU, before CFG branch duplication.
+  cfg_scale: 1.05             # 1.0 disables CFG; other values use linear CFG.
+  temperature: 1.0           # 0 selects argmax.
+  seed: 1
+  sampling_shards: 4        # Logical seed shards, independent of GPU count.
+  fid_num: 50000             # Positive multiple of 1000; equal images per class.
+
+output_dir: outputs/eval/ird-xl_steps325_cfg1p05_temp1p0_seed1_shards4_n50000

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+weights/*.safetensors
+sample.png
+weights/*.ckpt
+outputs/eval/
+eval-assets/
+outputs/eval_nocfg_seed1/
+outputs/eval_cfg_seed1/
+.vscode/
+tests/
