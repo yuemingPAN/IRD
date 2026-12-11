@@ -174,8 +174,6 @@ SUMS
 
 **Inference 50K samples**
 
-The launcher uses four GPUs by default. Set `GPUS_PER_NODE` to override the GPU count.
-
 For inference without classifier-free guidance (CFG), run the following command:
 
 ```bash
@@ -200,7 +198,7 @@ CONFIG=configs/ird/ird-xl/inference_cfg.yaml GPUS_PER_NODE=4 \
   bash run_inference.sh
 ```
 
-More inference configs can be found in [configs/ird/ird-s](configs/ird/ird-s), [configs/ird/ird-b](configs/ird/ird-b), [configs/ird/ird-l](configs/ird/ird-l), and [configs/ird/ird-xl](configs/ird/ird-xl), corresponding to IRD-S, IRD-B, IRD-L, and IRD-XL, respectively. Use `inference.yaml` for unguided sampling and `inference_cfg.yaml` for CFG sampling. All presets generate 50,000 images; sampling steps, CFG scale, and other sampling settings are configured in the YAML. The IRD-S CFG preset uses 32 images per GPU and 4 logical sampling shards to match the archived CubiD medium CFG=1.6 evaluation. Changing the batch size or logical shard count changes the seeded image set, even when the base seed is unchanged.
+More inference configs can be found in [configs/ird/ird-s](configs/ird/ird-s), [configs/ird/ird-b](configs/ird/ird-b), [configs/ird/ird-l](configs/ird/ird-l), and [configs/ird/ird-xl](configs/ird/ird-xl), corresponding to IRD-S, IRD-B, IRD-L, and IRD-XL, respectively. Use `inference.yaml` for unguided sampling and `inference_cfg.yaml` for CFG sampling. All presets generate 50,000 images; sampling steps, CFG scale, and other sampling settings are configured in the YAML. 
 
 ## Acknowledgments
 
