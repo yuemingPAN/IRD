@@ -135,7 +135,6 @@ On ImageNet 256×256, IRD-XL achieves a state-of-the-art FID of 1.17 among discr
 
 ### 1. Prepare Environments
 
-Run the commands from the IRD repository root. Use one NVIDIA GPU for single-image inference and four A100 80GB GPUs on one node for the full evaluation.
 
 ```bash
 conda create -n ird python=3.10 -y
@@ -193,7 +192,7 @@ For inference with CFG, run the following command:
 CONFIG="$INFERENCE_CONFIG" GPUS_PER_NODE="$GPU_NUM" \
   bash run_inference.sh
 
-# Take IRD-XL (1.5B) as an example (CFG scale 1.05).
+# Take IRD-XL (1.5B) as an example.
 CONFIG=configs/ird/ird-xl/inference_cfg.yaml GPUS_PER_NODE=4 \
   bash run_inference.sh
 ```
